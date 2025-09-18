@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SR Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+        }
+
+        aside {
+            background-color: #6e625e;
+            width: 15%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        aside img {
+            display: block;
+            margin: 0 auto 10px auto; /* Center logo and add spacing below */
+            width: 150px; /* Adjust the size of the logo */
+            height: auto;
+        }
+
+        aside h1 {
+            text-align: center;
+            font-size: 20px;
+            /* margin-bottom: -20px; */
+            margin-top: 40px;
+        }
+
+        aside .button-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            width: 100%;
+            padding: 120px;
+            margin-top:-100px;
+            color:black;
+            text-align:center;
+        }
+        
+      
+         
+         .button {
+            width: 80%;
+            padding: 15px;
+            margin: 5px auto;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #f4f4f4;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration:none;
+            color:black;
+        }
+
+        .button:hover {
+            background-color: #ddd;
+
+        }
+
+     
+
+        iframe{
+            width: 1500px;;
+            height: 100hv;
+            border:none;
+        }
+    </style>
+</head>
+<body>
+    <aside>
+        <img src="{% static 'logo.jpg' %}" alt="SR Real Estate Logo" class="logo"> <!-- Replace with your logo URL -->
+        <h1>Welcome To Your SR Dashboard</h1>
+        <div class="button-container">
+            <a class = "button"  href = "{% url 'mywelcome'%}" target="main-frame"> Home page</a>
+            <a class = "button" href = "{% url 'buy' %}" target="main-frame">Buy Property</a>
+            <a class = "button"  href = "{% url 'sell' %}" target="main-frame">Sell Property</a>
+            <a class = "button" href = "{% url 'payment' %}" target="main-frame">Payment page</a>
+        </div>
+    </aside>
+
+  
+    <iframe src="{% url 'mywelcome' %}" name="main-frame"></iframe>
+</body>
+</html>
